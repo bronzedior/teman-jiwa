@@ -7,6 +7,5 @@ export interface User {
     full_name: string;
     date_of_birth: string;
     role: Role;
-    avatar?: string;
     specialization?: string;
 }

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -36,7 +36,6 @@ import {
 import type { Forum, Comment } from "@/types/forum";
 import { toast } from "sonner";
 import type { User } from "@/types/user";
-import { Lens } from "@/components/magicui/lens";
 
 export default function ForumDetailPage() {
     const { id } = useParams();
@@ -248,12 +247,6 @@ export default function ForumDetailPage() {
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-3">
                             <Avatar className="h-8 w-8">
-                                <AvatarImage
-                                    src={
-                                        usersData[comment.user_id]
-                                            ?.avatar || "/placeholder.svg"
-                                    }
-                                />
                                 <AvatarFallback>
                                     {usersData[
                                         comment.user_id
@@ -273,7 +266,7 @@ export default function ForumDetailPage() {
 
                         {canEditComment(comment) && (
                             <DropdownMenu>
-                                <DropdownMenuTrigger>
+                                <DropdownMenuTrigger asChild>
                                     <Button
                                         variant="ghost"
                                         size="sm"
@@ -448,12 +441,6 @@ export default function ForumDetailPage() {
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-3">
                             <Avatar className="h-12 w-12">
-                                <AvatarImage
-                                    src={
-                                        usersData[post.user_id]?.avatar ||
-                                        "/placeholder.svg"
-                                    }
-                                />
                                 <AvatarFallback>
                                     {usersData[post.user_id]?.full_name?.charAt(
                                         0
@@ -473,7 +460,7 @@ export default function ForumDetailPage() {
 
                         {canEditPost() && (
                             <DropdownMenu>
-                                <DropdownMenuTrigger>
+                                <DropdownMenuTrigger asChild>
                                     <Button
                                         variant="ghost"
                                         size="sm"
@@ -505,21 +492,6 @@ export default function ForumDetailPage() {
                     <p className="text-gray-700 whitespace-pre-wrap">
                         {post.content}
                     </p>
-
-                    {post.image_url && post.image_url.length > 0 && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {post.image_url.map((url, index) => (
-                                <Lens zoomFactor={1.6} key={index}>
-                                    <img
-                                        key={index}
-                                        src={url || "/placeholder.svg"}
-                                        alt={`Post image ${index + 1}`}
-                                        className="w-full h-64 object-cover rounded-md border-2 p-0.5"
-                                    />
-                                </Lens>
-                            ))}
-                        </div>
-                    )}
 
                     <div className="flex items-center gap-4 pt-4">
                         <Button

@@ -5,7 +5,6 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import Layout from "./components/Layout.tsx";
 import RouteMiddleware from "./middleware/RouteMiddleware.tsx";
 
-// Each page is its own chunk, so the first load only downloads the page it opens.
 const HomePage = lazy(() => import("./pages/HomePage.tsx"));
 const LoginPage = lazy(() => import("./pages/LoginPage.tsx"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage.tsx"));

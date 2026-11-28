@@ -17,7 +17,6 @@ export async function createForumPost(data: {
         user_id: data.user_id,
         title: data.title,
         content: data.content,
-        image_url: [],
         timestamp: new Date().toISOString(),
         comments: [],
         likes: [],

@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
     Dialog,
     DialogContent,
@@ -360,13 +360,6 @@ export default function ForumPage() {
                                 <div className="flex justify-between items-start">
                                     <div className="flex items-center gap-3">
                                         <Avatar className="h-10 w-10">
-                                            <AvatarImage
-                                                src={
-                                                    usersData[post.user_id]
-                                                        ?.avatar ||
-                                                    "/placeholder.svg"
-                                                }
-                                            />
                                             <AvatarFallback>
                                                 {usersData[
                                                     post.user_id
@@ -387,7 +380,7 @@ export default function ForumPage() {
 
                                     {canEditPost(post) && (
                                         <DropdownMenu>
-                                            <DropdownMenuTrigger>
+                                            <DropdownMenuTrigger asChild>
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
@@ -434,49 +427,6 @@ export default function ForumPage() {
                                         {post.content}
                                     </p>
                                 </div>
-
-                                {post.image_url &&
-                                    post.image_url.length > 0 && (
-                                        <div className="grid grid-cols-2 gap-2 mt-4">
-                                            {post.image_url
-                                                .slice(0, 4)
-                                                .map((url, index) => (
-                                                    <div
-                                                        key={index}
-                                                        className="relative border-2 rounded-2xl p-0.5">
-                                                        <img
-                                                            src={
-                                                                url ||
-                                                                "/placeholder.svg"
-                                                            }
-                                                            alt={`Post image ${
-                                                                index + 1
-                                                            }`}
-                                                            className="w-full h-32 object-cover rounded-md cursor-pointer"
-                                                            onClick={() =>
-                                                                navigate(
-                                                                    `/forum/${post.id}`
-                                                                )
-                                                            }
-                                                        />
-                                                        {index === 3 &&
-                                                            post.image_url
-                                                                .length > 4 && (
-                                                                <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center rounded-md">
-                                                                    <span className="text-white font-medium">
-                                                                        +
-                                                                        {post
-                                                                            .image_url
-                                                                            .length -
-                                                                            4}{" "}
-                                                                        more
-                                                                    </span>
-                                                                </div>
-                                                            )}
-                                                    </div>
-                                                ))}
-                                        </div>
-                                    )}
 
                                 <div className="flex items-center gap-4 pt-2">
                                     <Button
