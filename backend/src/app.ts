@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import { listAppointmentsForUser } from "./appointment.js";
 
 type Pinger = { query: (sql: string) => Promise<unknown> };
 
@@ -15,5 +16,10 @@ export function buildApp(pool: Pinger) {
     }
   });
 
+  app.get("/api/appointments", async () => {
+    const userId = "00000000-0000-4000-8000-000000000101";
+    return listAppointmentsForUser(userId);
+  });
+  
   return app;
 }
