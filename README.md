@@ -1,20 +1,15 @@
 # Teman Jiwa
 
-Frontend React/Vite menyimpan data di browser. Backend Fastify memakai PostgreSQL 18 untuk studi kasus daftar appointment.
+Teman Jiwa is a mental wellness web app where users could explore self-help modules, take quizzes, discuss topics in a community forum, and book appointments with experts. This fork keep appointment workflows to explore study case measuring PostgreSQL query performance.
 
-## Backend lokal
+## Appointment list benchmark
 
-Dari root repo, salin `.env.example` ke `.env` saat pertama kali menjalankan aplikasi.
+How long does it take to return 10 appointments with the names of the user and each expert? In the baseline implementation, `GET /api/appointments` fetches the 10 appointments for a fictional user (User 101), then reads IDs and names for all 10,000 seeded users. 
 
-```sh
-docker compose run --build --rm backend npm run db:migrate &&
-  docker compose up -d backend
-curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:3000/api/health
-```
+The k6 test uses 100 virtual users, each waiting one second between requests. Each request must return HTTP 200 and match the saved baseline response.
 
-## Frontend lokal
+| Metric | Before | After |
+| --- | --- | --- |
+| p95 response time | 33.94 ms | 15,28 ms |
 
-```sh
-npm --prefix frontend ci
-npm --prefix frontend run dev
-```
+The reported value is the 95th percentile of k6's `http_req_duration` during the one-minute run.
